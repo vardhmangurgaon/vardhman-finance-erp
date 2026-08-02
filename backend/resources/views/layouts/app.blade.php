@@ -3,256 +3,207 @@
 
 <head>
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8">
 
-<title>VARDHMAN FINANCE ERP</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
 
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
+    <title>@yield('title', 'VARDHMAN FINANCE ERP')</title>
 
-<style>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-body{
-    margin:0;
-    background:#f4f7fb;
-    font-family:Segoe UI,Tahoma,sans-serif;
-}
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
 
-/* Sidebar */
+    <style>
 
-.sidebar{
+        body{
 
-    width:250px;
-    position:fixed;
-    top:0;
-    left:0;
-    bottom:0;
+            margin:0;
 
-    background:#0B4EA2;
+            background:#f4f7fb;
 
-    color:#fff;
+            font-family:Segoe UI,Tahoma,sans-serif;
 
-    overflow-y:auto;
+        }
 
-    box-shadow:3px 0 12px rgba(0,0,0,.15);
+        /* Sidebar */
 
-}
+        .sidebar{
 
-.sidebar h2{
+            width:250px;
 
-    text-align:center;
+            position:fixed;
 
-    padding:22px;
+            top:0;
 
-    font-size:22px;
+            left:0;
 
-    font-weight:bold;
+            bottom:0;
 
-    border-bottom:1px solid rgba(255,255,255,.15);
+            background:#0B4EA2;
 
-}
+            color:#fff;
 
-.sidebar a{
+            overflow-y:auto;
 
-    display:block;
+            box-shadow:3px 0 12px rgba(0,0,0,.15);
 
-    color:white;
+            z-index:1000;
 
-    text-decoration:none;
+        }
 
-    padding:14px 20px;
+        .sidebar h2{
 
-    transition:.25s;
+            text-align:center;
 
-    font-size:15px;
+            padding:22px;
 
-}
+            font-size:22px;
 
-.sidebar a i{
+            font-weight:bold;
 
-    width:28px;
+            border-bottom:1px solid rgba(255,255,255,.15);
 
-}
+        }
 
-.sidebar a:hover{
+        .sidebar a{
 
-    background:#1565C0;
+            display:block;
 
-    padding-left:30px;
+            color:#fff;
 
-}
+            text-decoration:none;
 
-/* Main */
+            padding:14px 20px;
 
-.main{
+            transition:.25s;
 
-    margin-left:250px;
+            font-size:15px;
 
-}
+        }
 
-/* Top Bar */
+        .sidebar a i{
 
-.topbar{
+            width:28px;
 
-    background:#ffffff;
+        }
 
-    padding:15px 30px;
+        .sidebar a:hover{
 
-    position:sticky;
+            background:#1565C0;
 
-    top:0;
+            padding-left:30px;
 
-    z-index:1000;
+        }
 
-    box-shadow:0 3px 10px rgba(0,0,0,.08);
+        /* Main */
 
-}
+        .main{
 
-.topbar h4{
+            margin-left:250px;
 
-    margin:0;
+            min-height:100vh;
 
-    color:#0B4EA2;
+        }
 
-    font-weight:bold;
+        /* Header */
 
-}
+        .topbar{
 
-/* Content */
+            background:#fff;
 
-.content{
+            padding:15px 25px;
 
-    padding:25px;
+            position:sticky;
 
-}
+            top:0;
 
-/* Cards */
+            z-index:999;
 
-.card{
+            box-shadow:0 3px 10px rgba(0,0,0,.08);
 
-    border:none;
+        }
 
-    border-radius:14px;
+        .content{
 
-    box-shadow:0 6px 18px rgba(0,0,0,.08);
+            padding:25px;
 
-    margin-bottom:20px;
+        }
 
-}
+        .card{
 
-.card-header{
+            border:none;
 
-    border-radius:14px 14px 0 0 !important;
+            border-radius:14px;
 
-}
+            box-shadow:0 6px 18px rgba(0,0,0,.08);
 
-/* Buttons */
+        }
 
-.btn-primary{
+        .card-header{
 
-    background:#0B4EA2;
+            border-radius:14px 14px 0 0 !important;
 
-    border:none;
+        }
 
-}
+        .btn-primary{
 
-.btn-primary:hover{
+            background:#0B4EA2;
 
-    background:#083b7d;
+            border:none;
 
-}
+        }
 
-/* Tables */
+        .btn-primary:hover{
 
-.table{
+            background:#083b7d;
 
-    background:white;
+        }
 
-}
+        .table thead{
 
-.table thead{
+            background:#0B4EA2;
 
-    background:#0B4EA2;
+            color:#fff;
 
-    color:white;
+        }
 
-}
+        .footer{
 
-.table th{
+            text-align:center;
 
-    vertical-align:middle;
+            padding:18px;
 
-}
+            color:#666;
 
-.table td{
+            font-size:14px;
 
-    vertical-align:middle;
+        }
 
-}
+        @media(max-width:768px){
 
-/* Dashboard Cards */
+            .sidebar{
 
-.dashboard-card{
+                position:relative;
 
-    border-radius:15px;
+                width:100%;
 
-    color:white;
+                height:auto;
 
-    padding:25px;
+            }
 
-}
+            .main{
 
-.dashboard-card h2{
+                margin-left:0;
 
-    font-weight:bold;
+            }
 
-}
+        }
 
-.dashboard-card i{
+    </style>
 
-    font-size:42px;
-
-    opacity:.25;
-
-}
-
-/* Footer */
-
-.footer{
-
-    padding:20px;
-
-    text-align:center;
-
-    color:#666;
-
-}
-
-/* Mobile */
-
-@media(max-width:768px){
-
-.sidebar{
-
-    width:100%;
-
-    position:relative;
-
-    height:auto;
-
-}
-
-.main{
-
-    margin-left:0;
-
-}
-
-}
-
-</style>
+    @stack('styles')
 
 </head>
 
@@ -262,19 +213,64 @@ body{
 
 <div class="main">
 
-@include('partials.header')
+    @include('partials.header')
 
-<div class="content">
+    <div class="content">
 
-@yield('content')
+        @if(session('success'))
 
-</div>
+            <div class="alert alert-success alert-dismissible fade show">
 
-@include('partials.footer')
+                {{ session('success') }}
+
+                <button class="btn-close" data-bs-dismiss="alert"></button>
+
+            </div>
+
+        @endif
+
+        @if(session('error'))
+
+            <div class="alert alert-danger alert-dismissible fade show">
+
+                {{ session('error') }}
+
+                <button class="btn-close" data-bs-dismiss="alert"></button>
+
+            </div>
+
+        @endif
+
+        @if($errors->any())
+
+            <div class="alert alert-danger">
+
+                <ul class="mb-0">
+
+                    @foreach($errors->all() as $error)
+
+                        <li>{{ $error }}</li>
+
+                    @endforeach
+
+                </ul>
+
+            </div>
+
+        @endif
+
+        @yield('content')
+
+    </div>
+
+    @include('partials.footer')
 
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+{{-- Additional page scripts (Required for Razorpay) --}}
+@stack('scripts')
 
 </body>
 

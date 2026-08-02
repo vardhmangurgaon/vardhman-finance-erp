@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class EmiSchedule extends Model
 {
@@ -28,54 +30,99 @@ class EmiSchedule extends Model
     protected $casts = [
 
         'due_date'       => 'date',
-
         'paid_date'      => 'date',
 
         'emi_amount'     => 'decimal:2',
-
         'paid_amount'    => 'decimal:2',
-
         'balance_amount' => 'decimal:2',
 
     ];
 
+    /*
+    |--------------------------------------------------------------------------
+    | Relationships
+    |--------------------------------------------------------------------------
+    */
+
     /**
      * Loan
      */
-    public function loan()
+    public function loan(): BelongsTo
     {
         return $this->belongsTo(Loan::class);
     }
 
     /**
-     * Collections for this EMI
+     * Collection Allocations
      */
-    public function collections()
+    public function allocations(): HasMany
     {
-        return $this->hasMany(Collection::class);
+        return $this->hasMany(CollectionAllocation::class);
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    | Helper Methods
+    |--------------------------------------------------------------------------
+    */
+
     /**
-     * Check if EMI is Paid
+     * Is EMI Paid
      */
-    public function isPaid()
+    public function isPaid(): bool
     {
         return $this->status === 'Paid';
     }
 
     /**
-     * Check if EMI is Pending
+     * Is EMI Partial
      */
-    public function isPending()
+    public function isPartial(): bool
     {
-        return $this->status === 'Pending';
+        return $this->status === 'Partial';
     }
 
     /**
-     * Check if EMI is Overdue
+     * Is EMI Pending
      */
-    public function isOverdue()
+    public function isPending(): bool
     {
-        return $this->status === 'Overdue';
+        return in_array($this->status, [
+            'Pending',
+            'Partial',
+            'Overdue'
+        ]);
+    }
+
+    /**
+     * Amount Due
+     */
+    public function amountDue(): float
+    {
+        return (float) $this->balance_amount;
+    }
+
+    /**
+     * Formatted EMI
+     */
+    public function getFormattedEmiAttribute(): string
+    {
+        return number_format($this->emi_amount, 2);
+    }
+
+    /**
+     * Formatted Paid
+     */
+    public function getFormattedPaidAttribute(): string
+    {
+        return number_format($this->paid_amount, 2);
+    }
+
+    /**
+     * Formatted Balance
+     */
+    public function getFormattedBalanceAttribute(): string
+    {
+        return number_format($this->balance_amount, 2);
     }
 }

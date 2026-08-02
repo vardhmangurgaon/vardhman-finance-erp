@@ -45,7 +45,7 @@ class Loan extends Model
     ];
 
     /**
-     * Customer who owns this loan
+     * Customer
      */
     public function customer()
     {
@@ -53,7 +53,7 @@ class Loan extends Model
     }
 
     /**
-     * Vehicle attached to this loan
+     * Vehicle
      */
     public function vehicle()
     {
@@ -61,7 +61,7 @@ class Loan extends Model
     }
 
     /**
-     * Loan Guarantors
+     * Guarantors
      */
     public function guarantors()
     {
@@ -77,7 +77,7 @@ class Loan extends Model
     }
 
     /**
-     * Collections received against this loan
+     * Collections
      */
     public function collections()
     {
@@ -85,29 +85,47 @@ class Loan extends Model
     }
 
     /**
-     * Pending EMI
+     * Pending EMIs
      */
     public function pendingEmis()
     {
         return $this->hasMany(EmiSchedule::class)
-                    ->where('status', 'Pending');
+            ->where('status', 'Pending');
     }
 
     /**
-     * Paid EMI
+     * Paid EMIs
      */
     public function paidEmis()
     {
         return $this->hasMany(EmiSchedule::class)
-                    ->where('status', 'Paid');
+            ->where('status', 'Paid');
     }
 
     /**
-     * Overdue EMI
+     * Overdue EMIs
      */
     public function overdueEmis()
     {
         return $this->hasMany(EmiSchedule::class)
-                    ->where('status', 'Overdue');
+            ->where('status', 'Overdue');
+    }
+
+    /**
+     * Next Pending EMI
+     */
+    public function nextPendingEmi()
+    {
+        return $this->hasOne(EmiSchedule::class)
+            ->where('status', '!=', 'Paid')
+            ->orderBy('emi_no');
+    }
+
+    /**
+     * Outstanding Amount
+     */
+    public function outstandingAmount()
+    {
+        return $this->emiSchedules()->sum('balance_amount');
     }
 }

@@ -1,95 +1,56 @@
-<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+<div class="topbar">
 
-    <div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center">
 
         <div>
 
-            <h3 class="mb-0 text-primary fw-bold">
+            <h4 class="mb-0">
+                <i class="fa fa-chart-line text-primary"></i>
                 VARDHMAN FINANCE ERP
-            </h3>
+            </h4>
 
             <small class="text-muted">
-                Finance Management System
+                Finance & Collection Management System
             </small>
 
         </div>
 
         <div class="d-flex align-items-center">
 
-            <div class="me-4 text-end">
+            {{-- Search (Temporary) --}}
+            <form action="{{ url('/') }}"
+                  method="GET"
+                  class="d-flex me-3">
 
-                <strong>
-
-                    {{ now()->format('d M Y') }}
-
-                </strong>
-
-                <br>
-
-                <small class="text-muted">
-
-                    {{ now()->format('l') }}
-
-                </small>
-
-            </div>
-
-            @auth
-
-            <div class="dropdown">
+                <input
+                    type="text"
+                    name="q"
+                    class="form-control"
+                    placeholder="Global Search (Coming Soon)"
+                    disabled>
 
                 <button
-                    class="btn btn-outline-primary dropdown-toggle"
-                    data-bs-toggle="dropdown">
+                    type="submit"
+                    class="btn btn-primary ms-2"
+                    disabled>
 
-                    <i class="fa fa-user"></i>
-
-                    {{ Auth::user()->name }}
+                    <i class="fa fa-search"></i>
 
                 </button>
 
-                <ul class="dropdown-menu dropdown-menu-end">
+            </form>
 
-                    <li>
+            {{-- Date --}}
+            <span class="badge bg-primary fs-6">
 
-                        <a class="dropdown-item" href="{{ route('profile.edit') }}">
+                <i class="fa fa-calendar"></i>
 
-                            <i class="fa fa-user-gear"></i>
+                {{ now()->format('d M Y') }}
 
-                            Profile
-
-                        </a>
-
-                    </li>
-
-                    <li><hr class="dropdown-divider"></li>
-
-                    <li>
-
-                        <form method="POST" action="{{ route('logout') }}">
-
-                            @csrf
-
-                            <button class="dropdown-item">
-
-                                <i class="fa fa-right-from-bracket"></i>
-
-                                Logout
-
-                            </button>
-
-                        </form>
-
-                    </li>
-
-                </ul>
-
-            </div>
-
-            @endauth
+            </span>
 
         </div>
 
     </div>
 
-</nav>
+</div>
