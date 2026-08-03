@@ -28,9 +28,25 @@ class DashboardController extends Controller
         $dashboard = $this->dashboardService
             ->dashboard();
 
+        // The dashboard view currently uses the original, flat variable names.
+        // Keep those values available while the richer dashboard payload remains
+        // available for the newer partial views.
+        $cards = $dashboard['cards'];
+        $stats = [
+            'customers' => $cards['customers'],
+            'active_loans' => $cards['activeLoans'],
+            'today_cash' => $cards['todayCash'],
+            'today_bank' => $cards['todayBank'],
+            'month_collection' => $dashboard['monthlySummary']['collection'],
+            'outstanding' => $cards['outstanding'],
+            'overdue_loans' => $cards['overdue'],
+            'closed_loans' => $cards['closedLoans'],
+        ];
+        $recentCollections = $dashboard['recentCollections'];
+
         return view(
             'dashboard.index',
-            compact('dashboard')
+            compact('dashboard', 'stats', 'recentCollections')
         );
     }
 }

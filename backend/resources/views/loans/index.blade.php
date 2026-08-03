@@ -114,6 +114,8 @@
 
                 <th>Status</th>
 
+                <th class="text-end">Action</th>
+
             </tr>
 
             </thead>
@@ -164,13 +166,31 @@
 
                 </td>
 
+                <td class="text-end">
+
+                    @if($loan->status === 'Active')
+
+                        <a
+                            href="{{ route('razorpay.checkout', ['loan' => $loan->id, 'amount' => $loan->emi]) }}"
+                            class="btn btn-sm btn-primary">
+
+                            <i class="fa fa-credit-card"></i>
+
+                            Pay EMI
+
+                        </a>
+
+                    @endif
+
+                </td>
+
             </tr>
 
             @empty
 
             <tr>
 
-                <td colspan="6" class="text-center">
+                <td colspan="7" class="text-center">
 
                     No Loans Found
 

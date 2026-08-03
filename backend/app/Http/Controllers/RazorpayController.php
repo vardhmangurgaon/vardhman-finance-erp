@@ -21,9 +21,10 @@ class RazorpayController extends Controller
      */
     public function checkout(Request $request, Loan $loan)
     {
-        $amount = $request->get('amount');
+        $amount = (float) $request->get('amount');
+        $outstanding = (float) $loan->outstandingAmount();
 
-        if (empty($amount) || $amount <= 0) {
+        if ($amount <= 0 || $outstanding <= 0) {
 
             return back()->with(
                 'error',
@@ -31,17 +32,12 @@ class RazorpayController extends Controller
             );
         }
 
-        $checkout = $this->service->checkoutData(
-            $loan,
-            (float) $amount
-        );
-
         return view(
             'razorpay.checkout',
             compact(
                 'loan',
                 'amount',
-                'checkout'
+                'outstanding'
             )
         );
     }
@@ -92,7 +88,9 @@ class RazorpayController extends Controller
 
         ]);
 
-        if (!$this->service->verifyCallback($data)) {
+        $verifiedPayment = $this->service->verifyCallback($data);
+
+        if (! $verifiedPayment) {
 
             return redirect()
 
@@ -107,18 +105,16 @@ class RazorpayController extends Controller
                 );
         }
 
-        $loan = Loan::findOrFail(
-            $request->loan_id
-        );
+        $loan = Loan::findOrFail($verifiedPayment['loan_id']);
 
         $collection = $this->service
             ->processSuccessfulPayment(
 
                 $loan,
 
-                $data,
+                $verifiedPayment,
 
-                (float) $request->amount
+                $verifiedPayment['amount']
 
             );
 
@@ -137,7 +133,28 @@ class RazorpayController extends Controller
      */
     public function webhook(Request $request)
     {
-        $payload = $request->all();
+        $rawPayload = $request->getContent();
+
+        if (! $this->service->verifyWebhook(
+            $rawPayload,
+            $request->header('X-Razorpay-Signature')
+        )) {
+            Log::warning('Rejected Razorpay webhook with an invalid signature.');
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Invalid webhook signature.',
+            ], 400);
+        }
+
+        $payload = json_decode($rawPayload, true);
+
+        if (! is_array($payload)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Invalid webhook payload.',
+            ], 400);
+        }
 
         try {
 
@@ -160,8 +177,6 @@ class RazorpayController extends Controller
                 [
 
                     'message' => $e->getMessage(),
-
-                    'payload' => $payload,
 
                 ]
 

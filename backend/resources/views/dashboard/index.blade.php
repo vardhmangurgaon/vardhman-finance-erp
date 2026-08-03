@@ -8,7 +8,7 @@
 
 <div class="col-md-3">
 
-<div class="card dashboard-card bg-primary">
+<div class="card dashboard-card bg-primary text-white">
 
 <div class="d-flex justify-content-between">
 
@@ -30,7 +30,7 @@
 
 <div class="col-md-3">
 
-<div class="card dashboard-card bg-success">
+<div class="card dashboard-card bg-success text-white">
 
 <div class="d-flex justify-content-between">
 
@@ -78,7 +78,7 @@
 
 <div class="col-md-3">
 
-<div class="card dashboard-card bg-info">
+<div class="card dashboard-card bg-info text-white">
 
 <div class="d-flex justify-content-between">
 
@@ -134,7 +134,7 @@
 
 <div class="col-md-3">
 
-<div class="card dashboard-card bg-danger">
+<div class="card dashboard-card bg-danger text-white">
 
 <div class="d-flex justify-content-between">
 
@@ -160,7 +160,7 @@
 
 <div class="col-md-3">
 
-<div class="card dashboard-card bg-dark">
+<div class="card dashboard-card bg-dark text-white">
 
 <div class="d-flex justify-content-between">
 
@@ -186,7 +186,7 @@
 
 <div class="col-md-3">
 
-<div class="card dashboard-card bg-success">
+<div class="card dashboard-card bg-success text-white">
 
 <div class="d-flex justify-content-between">
 

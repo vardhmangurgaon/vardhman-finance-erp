@@ -12,7 +12,11 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Razorpay signs its webhook requests, so CSRF protection is not
+        // applicable to this server-to-server endpoint.
+        $middleware->validateCsrfTokens(except: [
+            'razorpay/webhook',
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
